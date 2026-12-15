@@ -376,6 +376,111 @@
     }
     .no-results a { color: var(--primary); font-weight: 700; }
 
+    /* ===== LAB BOOKING FORM ===== */
+    .form-container {
+      max-width: 560px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      box-shadow: var(--shadow);
+      text-align: right;
+    }
+
+    .form-container h3 {
+      text-align: center;
+      color: var(--primary-deep);
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    .form-container > h3 + .form-group { margin-top: 26px; }
+
+    .form-group {
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      font-weight: 700;
+      font-size: 0.93rem;
+      margin-bottom: 7px;
+      color: var(--primary-deep);
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 13px 15px;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      color: var(--ink);
+      background: #fbfdfe;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .form-group input::placeholder {
+      color: #9db4c7;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(26, 159, 224, 0.12);
+    }
+
+    .field-hint {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 6px;
+      line-height: 1.6;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 15px;
+      border: none;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: 0 10px 24px rgba(26, 159, 224, 0.30);
+      transition: filter 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+
+    .submit-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(26, 159, 224, 0.40);
+    }
+
+    .submit-btn:active { transform: translateY(1px); }
+
+    @media (max-width: 768px) {
+      .form-container {
+        padding: 26px 18px;
+        border-radius: 16px;
+      }
+    }
+
     /* ===== OFFERS ===== */
     .offers-view {
       text-align: center;
@@ -812,7 +917,7 @@
 
   <main>
     <div class="view-tabs">
-      <button class="view-tab active" data-view="list"><i class="fas fa-list-ol"></i> قائمة الأسعار</button>
+      <button class="view-tab active" data-view="prices"><i class="fas fa-list-ol"></i> قائمة الأسعار</button>
       <button class="view-tab" data-view="book-lab"><i class="fas fa-flask-vial"></i> حجز تحليل</button>
       <button class="view-tab" data-view="offers"><i class="fas fa-tags"></i> عروض المعمل</button>
     </div>
@@ -1093,11 +1198,12 @@
 
     // تبديل بين القائمة والعروض
     const viewTabs = document.querySelectorAll('.view-tab');
+    const views = document.querySelectorAll('.view');
     viewTabs.forEach(tab => tab.addEventListener('click', () => {
-      viewTabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.getElementById(tab.dataset.view + '-view').classList.add('active');
+      const target = document.getElementById(tab.dataset.view + '-view');
+      if (!target) return;
+      viewTabs.forEach(t => t.classList.toggle('active', t === tab));
+      views.forEach(v => v.classList.toggle('active', v === target));
     }));
 
     /* ===== CHATBOT (مشترك مع الرئيسية) ===== */
