@@ -535,61 +535,6 @@
     .install-btn:hover { background: rgba(255, 255, 255, 0.28); }
     .install-btn[hidden] { display: none; }
 
-    .install-banner {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 14px 18px;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow);
-    }
-
-    .install-banner.show { display: flex; }
-
-    .install-banner-text {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex: 1;
-      min-width: 220px;
-    }
-
-    .install-banner-text i {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-size: 1.2rem;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      flex-shrink: 0;
-    }
-
-    .install-banner-text strong { display: block; color: var(--primary-deep); font-size: 1rem; }
-    .install-banner-text span { color: var(--muted); font-size: 0.85rem; }
-
-    .install-banner-btn {
-      border: none;
-      border-radius: 12px;
-      padding: 11px 22px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff;
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: filter 0.2s, transform 0.2s;
-    }
-
-    .install-banner-btn:hover { filter: brightness(1.08); transform: translateY(-2px); }
-
     .install-modal {
       position: fixed;
       inset: 0;
@@ -747,27 +692,6 @@
     .user-message { justify-content: flex-end; }
     .user-message p { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; border-radius: 14px 14px 4px 14px; }
 
-    .chatbot-suggestions {
-      display: flex; flex-wrap: wrap; gap: 6px;
-      padding: 10px 14px;
-      border-top: 1px solid var(--line);
-      max-height: 92px; overflow-y: auto;
-      background: #fff;
-    }
-    .suggestion-btn {
-      background: #f0f8fd;
-      border: 1px solid var(--line);
-      color: var(--primary-deep);
-      padding: 5px 12px;
-      border-radius: 50px;
-      font-size: 0.78rem;
-      font-family: inherit;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s;
-    }
-    .suggestion-btn:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
-
     .chatbot-input-area {
       display: flex; gap: 8px; align-items: center;
       padding: 12px 14px;
@@ -843,7 +767,7 @@
         padding: 7px 14px;
       }
 
-      /* على الموبايل: زر التثبيت العائم يمين + بانر مضغوط، مفيش تصادم مع الواتس آب */
+      /* على الموبايل: زر التثبيت العائم يمين، مفيش تصادم مع الواتس آب */
       .install-fab {
         left: auto;
         right: 22px;
@@ -851,31 +775,6 @@
         width: 50px;
         height: 50px;
         font-size: 1.1rem;
-      }
-
-      .install-banner {
-        padding: 10px 14px;
-        gap: 8px;
-        margin-bottom: 18px;
-      }
-
-      .install-banner-text {
-        min-width: 0;
-        gap: 10px;
-      }
-
-      .install-banner-text i {
-        width: 38px;
-        height: 38px;
-        font-size: 1rem;
-      }
-
-      .install-banner-text strong { font-size: 0.92rem; }
-      .install-banner-text span { display: none; }
-
-      .install-banner-btn {
-        padding: 9px 16px;
-        font-size: 0.85rem;
       }
     }
   </style>
@@ -912,17 +811,6 @@
   </div>
 
   <main>
-    <div class="install-banner" id="installBanner" dir="rtl">
-      <div class="install-banner-text">
-        <i class="fas fa-mobile-screen-button"></i>
-        <div>
-          <strong>ثبّت تطبيق مركز الخليل الطبي</strong>
-          <span>استخدم الموقع كتطبيق على هاتفك الأندرويد بنقرة واحدة</span>
-        </div>
-      </div>
-      <button class="install-banner-btn" onclick="openInstallModal()"><i class="fas fa-download"></i> تثبيت التطبيق</button>
-    </div>
-
     <div class="view-tabs">
       <button class="view-tab active" data-view="list"><i class="fas fa-list-ol"></i> قائمة الأسعار</button>
       <button class="view-tab" data-view="book-lab"><i class="fas fa-flask-vial"></i> حجز تحليل</button>
@@ -986,9 +874,6 @@
       <a href="tel:01040538124"><i class="fas fa-phone"></i> 01040538124</a>
       <a href="https://wa.me/201040538124" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> واتس آب</a>
       <a href="index.html"><i class="fas fa-house-medical"></i> الموقع الرئيسي</a>
-      <a href="https://www.facebook.com/ElKhalilCenter/" target="_blank" rel="noopener"><i class="fab fa-facebook"></i> فيسبوك</a>
-      <a href="https://chat.whatsapp.com/FOKvuN6DFypAETci9YkJMZ" target="_blank" rel="noopener"><i class="fas fa-users"></i> جروب الواتس آب</a>
-      <a href="https://maps.google.com/?q=مركز+الخليل+الطبي+البراجيل" target="_blank" rel="noopener"><i class="fas fa-location-dot"></i> العنوان على الخريطة</a>
     </div>
     <p>&copy; 2024 مركز الخليل الطبي — جميع الحقوق محفوظة</p>
   </footer>
@@ -1026,14 +911,7 @@
     <div id="chatbot-messages" class="chatbot-messages">
       <div class="chatbot-message bot-message"><p>مرحباً! 👋 اسألني عن أي تحليل أو سعر، أو عن خدمات المركز.</p></div>
     </div>
-    <div class="chatbot-suggestions">
-      <button class="suggestion-btn" onclick="sendMessage('سعر CBC')">سعر CBC</button>
-      <button class="suggestion-btn" onclick="sendMessage('سعر السكر التراكمي')">السكر التراكمي</button>
-      <button class="suggestion-btn" onclick="sendMessage('فيتامين د')">فيتامين د</button>
-      <button class="suggestion-btn" onclick="sendMessage('العروض')">العروض</button>
-      <button class="suggestion-btn" onclick="sendMessage('مواعيد العمل')">مواعيد العمل</button>
-      <button class="suggestion-btn" onclick="sendMessage('معلومات التواصل')">التواصل</button>
-    </div>
+
     <div class="chatbot-input-area">
       <input type="text" id="chatbot-input" class="chatbot-input" placeholder="اكتب اسم التحليل أو سؤالك...">
       <button id="chatbot-send" class="chatbot-send"><i class="fas fa-paper-plane"></i></button>
@@ -1316,11 +1194,6 @@
       setTimeout(() => addMessage(getChatbotResponse(message), false), 350);
     }
 
-    function sendMessage(message) {
-      addMessage(message, true);
-      setTimeout(() => addMessage(getChatbotResponse(message), false), 350);
-    }
-
     document.getElementById('chatbot-send').addEventListener('click', sendChatMessage);
     chatbotInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendChatMessage(); });
 
@@ -1328,7 +1201,6 @@
     let deferredPrompt = null;
     const installFab = document.getElementById('installFab');
     const installHeroBtn = document.getElementById('installHeroBtn');
-    const installBanner = document.getElementById('installBanner');
     const installModal = document.getElementById('installModal');
     const installSteps = document.getElementById('installSteps');
 
@@ -1350,12 +1222,10 @@
       if (isStandaloneMode()) {
         installFab.hidden = true;
         installHeroBtn.hidden = true;
-        installBanner.classList.remove('show');
         return;
       }
       installFab.hidden = false;
       installHeroBtn.hidden = false;
-      installBanner.classList.add('show');
     }
 
     window.addEventListener('beforeinstallprompt', (e) => {

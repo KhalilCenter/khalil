@@ -1,0 +1,12 @@
+# ملفات مؤقتة واختبارات
+_qa*.mjs
+qa-*.png
+_shot-*.png
+_qa-shot.png
+
+# إعدادات المحرر
+.vscode/
+
+# ملفات النظام
+Thumbs.db
+desktop.ini

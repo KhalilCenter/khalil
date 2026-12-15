@@ -534,6 +534,166 @@
     }
     .install-modal-btn:hover { filter: brightness(1.08); }
 
+    /* ===== WELCOME INSTALL POPUP ===== */
+    .welcome-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 32, 52, 0.62);
+      backdrop-filter: blur(6px);
+      z-index: 2500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .welcome-overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    .welcome-popup {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      background: #fff;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 30px 70px rgba(8, 32, 52, 0.45);
+      transform: translateY(26px) scale(0.96);
+      transition: transform 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+    .welcome-overlay.show .welcome-popup {
+      transform: translateY(0) scale(1);
+    }
+    .welcome-popup-top {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--primary-deep) 0%, var(--primary) 58%, var(--accent) 100%);
+      padding: 26px 24px 54px;
+      text-align: center;
+      color: #fff;
+    }
+    .welcome-popup-top::before,
+    .welcome-popup-top::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .welcome-popup-top::before { width: 220px; height: 220px; top: -110px; left: -70px; }
+    .welcome-popup-top::after { width: 170px; height: 170px; bottom: -80px; right: -50px; }
+    .welcome-close {
+      position: absolute;
+      top: 14px;
+      inset-inline-start: 14px;
+      z-index: 2;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .welcome-close:hover { background: rgba(255, 255, 255, 0.35); transform: rotate(90deg); }
+    .welcome-logo {
+      position: relative;
+      z-index: 1;
+      width: 74px; height: 74px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 20px;
+      padding: 6px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+    }
+    .welcome-popup-top h3 {
+      position: relative;
+      z-index: 1;
+      margin-top: 12px;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+    .welcome-popup-top p {
+      position: relative;
+      z-index: 1;
+      margin-top: 4px;
+      font-size: 0.88rem;
+      opacity: 0.92;
+    }
+    .welcome-popup-body {
+      position: relative;
+      margin-top: -30px;
+      background: #fff;
+      border-radius: 24px 24px 0 0;
+      padding: 22px 24px 22px;
+    }
+    .welcome-benefits {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .welcome-benefits li {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: #f3faff;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 9px 11px;
+    }
+    .welcome-benefits i {
+      width: 30px; height: 30px;
+      flex-shrink: 0;
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+    }
+    .welcome-install-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(26, 159, 224, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .welcome-install-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(26, 159, 224, 0.45); }
+    .welcome-install-btn:active { transform: translateY(1px); }
+    .welcome-later {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+      padding: 9px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .welcome-later:hover { color: var(--primary-deep); text-decoration: underline; }
+
     /* ===== RESPONSIVE ===== */
     @media (max-width: 768px) {
       .header-content { flex-direction: column; }
@@ -545,6 +705,10 @@
     @media (max-width: 480px) {
       .logo-text h1 { font-size: 1.15rem; }
       .hero-actions .btn { width: 100%; justify-content: center; }
+      .welcome-popup-top { padding: 22px 18px 50px; }
+      .welcome-popup-body { padding: 20px 18px 18px; }
+      .welcome-benefits { gap: 8px; }
+      .welcome-benefits li { font-size: 0.76rem; padding: 8px 9px; }
     }
   </style>
 </head>
@@ -794,6 +958,28 @@
     </div>
   </div>
 
+  <!-- WELCOME INSTALL POPUP -->
+  <div class="welcome-overlay" id="welcomeOverlay" dir="rtl" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-popup">
+      <div class="welcome-popup-top">
+        <button class="welcome-close" id="welcomeClose" aria-label="إغلاق">&times;</button>
+        <img src="picture.png" alt="شعار مركز الخليل الطبي" class="welcome-logo">
+        <h3 id="welcomeTitle">حمّل تطبيق الخليل الطبي</h3>
+        <p>كل خدمات المركز في تطبيق واحد على هاتفك</p>
+      </div>
+      <div class="welcome-popup-body">
+        <ul class="welcome-benefits">
+          <li><i class="fas fa-bolt"></i> فتح أسرع بدون متصفح</li>
+          <li><i class="fas fa-wifi"></i> يعمل بدون إنترنت</li>
+          <li><i class="fas fa-calendar-check"></i> احجز موعدك مباشرة</li>
+          <li><i class="fas fa-bell"></i> يوصلك بآخر العروض</li>
+        </ul>
+        <button class="welcome-install-btn" id="welcomeInstallBtn"><i class="fas fa-mobile-screen-button"></i> تحميل التطبيق الآن</button>
+        <button class="welcome-later" id="welcomeLater">لا الآن، أكمل تصفح الموقع</button>
+      </div>
+    </div>
+  </div>
+
   <!-- INSTALL MODAL -->
   <div class="install-modal" id="installModal" dir="rtl">
     <div class="install-modal-box">
@@ -817,14 +1003,16 @@
     /* ===== DATA ===== */
     const doctorsData = {
       neurology: [{ name: 'د/ مصطفى أبو الليل', specialty: 'استشاري جراحة المخ والأعصاب (الحجز مسبقاً)', schedule: ['الثلاثاء', 'الساعة 7 مساءً'] }],
+      ent: [{ name: 'د/ محمد محمود', specialty: 'أخصائي الأنف والأذن والحنجرة', schedule: ['الاثنين', '6 مساءً'] }],
+      dermatology: [{ name: 'د/ أحمد حمدي', specialty: 'أخصائي الجلدية والتناسلية والأمراض الجلدية المناعية', schedule: ['الأربعاء', '7 مساءً'] }],
       child: [{ name: 'د/ مصطفى إبراهيم', specialty: 'أخصائي الأطفال وحديثي الولادة', schedule: ['الأحد، الثلاثاء', 'طوال اليوم'] }],
       teeth: [
         { name: 'د/ عبدالرحمن يوسف', specialty: 'أخصائي الوجه والفكيين', schedule: ['السبت، الأربعاء، الجمعة', 'الساعة 7 مساءً'] },
         { name: 'د/ نانسي صالح', specialty: 'طبيبة الفم والأسنان', schedule: ['الاثنين، الخميس', 'الساعة 7 مساءً'] },
         { name: 'د/ عبدالرحمن علي', specialty: 'أخصائي الوجه والفكيين', schedule: ['الأحد، الثلاثاء', 'الساعة 7 مساءً'] }
       ],
-      woman: [{ name: 'د/ محمد جلال', specialty: 'استشاري النساء والتوليد', schedule: ['الخميس', 'الساعة 4 مساءً'] }],
-      bones: [{ name: 'د/ يوسف هشام', specialty: 'أخصائي العظام والعمود الفقري', schedule: ['الاثنين، الأربعاء، الجمعة', 'الساعة 7 مساءً'] }],
+      woman: [{ name: 'د/ محمد جلال', specialty: 'استشاري النساء والتوليد', schedule: ['الاثنين، الخميس', 'الساعة 4 مساءً'] }],
+      bones: [{ name: 'د/ يوسف هشام', specialty: 'أخصائي العظام والعمود الفقري', schedule: ['الاثنين، الأربعاء، الجمعة', 'الساعة 8 مساءً'] }],
       internal: [{ name: 'د/ معاذ الأمين', specialty: 'باطنة عامة وحالات حرجة', schedule: ['الأحد، الثلاثاء، الخميس', 'الساعة 6 مساءً'] }],
       feeding: [{ name: 'د/ نهى أبو العلا', specialty: 'أخصائية التغذية العلاجية', schedule: ['الاثنين، الأربعاء', 'الساعة 4 مساءً'] }]
     };
@@ -1225,6 +1413,43 @@
     }
 
     updateInstallUI();
+
+    /* ===== WELCOME INSTALL POPUP ===== */
+    const welcomeOverlay = document.getElementById('welcomeOverlay');
+    const WELCOME_KEY = 'elkhalil_welcome_seen';
+
+    function openWelcomePopup() {
+      if (isStandaloneMode()) return;
+      welcomeOverlay.classList.add('show');
+    }
+
+    function closeWelcomePopup() {
+      welcomeOverlay.classList.remove('show');
+    }
+
+    function shouldShowWelcome() {
+      try { return localStorage.getItem(WELCOME_KEY) !== '1'; } catch (e) { return true; }
+    }
+
+    function markWelcomeSeen() {
+      try { localStorage.setItem(WELCOME_KEY, '1'); } catch (e) { /* تجاهل */ }
+    }
+
+    // تظهر تلقائياً أول ما يفتح الموقع (مرة واحدة لكل زائر غير مثبّت)
+    if (!isStandaloneMode() && shouldShowWelcome()) {
+      setTimeout(openWelcomePopup, 900);
+    }
+
+    document.getElementById('welcomeClose').addEventListener('click', () => { markWelcomeSeen(); closeWelcomePopup(); });
+    document.getElementById('welcomeLater').addEventListener('click', () => { markWelcomeSeen(); closeWelcomePopup(); });
+    welcomeOverlay.addEventListener('click', (e) => {
+      if (e.target === welcomeOverlay) { markWelcomeSeen(); closeWelcomePopup(); }
+    });
+    document.getElementById('welcomeInstallBtn').addEventListener('click', () => {
+      markWelcomeSeen();
+      closeWelcomePopup();
+      openInstallModal();
+    });
 
     /* ===== TOAST ===== */
     function showToast(message) {
