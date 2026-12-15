@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="مركز الخليل الطبي - عيادات متخصصة ومعمل تحاليل وخدمة طوارئ 24 ساعة">
   <title>مركز الخليل الطبي</title>
+  <meta name="theme-color" content="#0d5c8c">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="الخليل الطبي">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
@@ -12,7 +20,6 @@
   <style>
     :root {
       --primary: #1a9fe0;
-      --primary-dark: #1279b8;
       --primary-deep: #0d5c8c;
       --accent: #21c2a8;
       --ink: #16324a;
@@ -96,16 +103,8 @@
       background: linear-gradient(135deg, var(--primary-deep) 0%, var(--primary) 55%, var(--accent) 100%);
       color: #fff;
       text-align: center;
-      padding: 72px 20px 80px;
+      padding: 64px 20px 72px;
     }
-    .hero::before, .hero::after {
-      content: '';
-      position: absolute;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.10);
-    }
-    .hero::before { width: 340px; height: 340px; top: -120px; left: -80px; }
-    .hero::after  { width: 260px; height: 260px; bottom: -100px; right: -60px; }
     .hero-content { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; }
     .hero .badge {
       display: inline-flex;
@@ -330,11 +329,9 @@
     footer a { color: #fff; text-decoration: none; font-weight: 600; }
     footer a:hover { text-decoration: underline; }
 
-    /* ===== FLOATING BUTTONS (left column) ===== */
+    /* ===== FLOATING BUTTONS ===== */
     .whatsapp-fab,
-    .group-fab,
-    .facebook-fab,
-    .share-fab {
+    .install-fab {
       position: fixed;
       left: 22px;
       width: 50px; height: 50px;
@@ -347,7 +344,7 @@
       cursor: pointer;
       border: none;
     }
-    .whatsapp-fab:hover, .group-fab:hover, .facebook-fab:hover, .share-fab:hover {
+    .whatsapp-fab:hover, .install-fab:hover {
       transform: scale(1.12);
     }
 
@@ -356,56 +353,6 @@
       background: #25d366;
       font-size: 1.5rem;
       box-shadow: 0 10px 26px rgba(37, 211, 102, 0.45);
-    }
-
-    .group-fab {
-      bottom: 84px;
-      background: linear-gradient(135deg, #128c7e, #25d366);
-      font-size: 1.15rem;
-      box-shadow: 0 10px 26px rgba(18, 140, 126, 0.45);
-    }
-
-    .facebook-fab {
-      bottom: 146px;
-      background: #1877f2;
-      font-size: 1.25rem;
-      box-shadow: 0 10px 26px rgba(24, 119, 242, 0.45);
-    }
-
-    .share-fab {
-      bottom: 208px;
-      background: var(--primary-deep);
-      font-size: 1.05rem;
-      box-shadow: 0 8px 20px rgba(18, 121, 184, 0.35);
-    }
-
-    .location-fab {
-      bottom: 270px;
-      background: linear-gradient(135deg, #e53935, #ff7043);
-      font-size: 1.15rem;
-      box-shadow: 0 10px 26px rgba(229, 57, 53, 0.45);
-    }
-
-    /* ===== FOOTER ADDRESS BAR ===== */
-    .footer-address {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 14px;
-      padding: 10px 22px;
-      border-radius: 50px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.30);
-      color: #fff;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.92rem;
-      transition: background 0.25s, transform 0.2s;
-    }
-    .footer-address:hover {
-      background: rgba(255, 255, 255, 0.22);
-      transform: translateY(-2px);
-      text-decoration: none;
     }
 
     /* ===== CHATBOT ===== */
@@ -462,27 +409,6 @@
     .user-message { justify-content: flex-end; }
     .user-message p { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; border-radius: 14px 14px 4px 14px; }
 
-    .chatbot-suggestions {
-      display: flex; flex-wrap: wrap; gap: 6px;
-      padding: 10px 14px;
-      border-top: 1px solid var(--line);
-      max-height: 92px; overflow-y: auto;
-      background: #fff;
-    }
-    .suggestion-btn {
-      background: #f0f8fd;
-      border: 1px solid var(--line);
-      color: var(--primary-deep);
-      padding: 5px 12px;
-      border-radius: 50px;
-      font-size: 0.78rem;
-      font-family: inherit;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s;
-    }
-    .suggestion-btn:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
-
     .chatbot-input-area {
       display: flex; gap: 8px; align-items: center;
       padding: 12px 14px;
@@ -512,6 +438,101 @@
       transition: transform 0.2s;
     }
     .chatbot-send:hover { transform: scale(1.08); }
+
+    /* ===== INSTALL APP BUTTON & MODAL ===== */
+    .install-fab {
+      bottom: 84px;
+      background: linear-gradient(135deg, var(--primary-deep), var(--primary));
+      font-size: 1.15rem;
+      box-shadow: 0 10px 26px rgba(13, 92, 140, 0.45);
+    }
+    .install-fab[hidden] { display: none; }
+
+    .install-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 40, 62, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .install-modal.active { display: flex; animation: fadeIn 0.25s ease; }
+    .install-modal-box {
+      position: relative;
+      background: #fff;
+      border-radius: 22px;
+      padding: 34px 28px 26px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .install-modal-close {
+      position: absolute;
+      top: 12px;
+      inset-inline-start: 12px;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #eef6fb;
+      color: var(--primary-deep);
+      font-size: 1.2rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .install-modal-close:hover { background: var(--line); }
+    .install-modal-icon {
+      width: 70px; height: 70px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 10px 24px rgba(26, 159, 224, 0.35);
+    }
+    .install-modal-box h3 { color: var(--primary-deep); font-size: 1.2rem; margin-bottom: 10px; }
+    .install-modal-box p { color: var(--muted); font-size: 0.92rem; line-height: 1.8; margin-bottom: 16px; }
+    .install-steps {
+      text-align: right;
+      background: #f6fbff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+    .install-steps h4 {
+      color: var(--primary-deep);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .install-steps ol {
+      padding-inline-start: 20px;
+      color: var(--ink);
+      font-size: 0.9rem;
+      line-height: 1.9;
+    }
+    .install-steps li { margin-bottom: 4px; }
+    .install-steps b { color: var(--primary-deep); }
+    .install-modal-btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .install-modal-btn:hover { filter: brightness(1.08); }
 
     /* ===== RESPONSIVE ===== */
     @media (max-width: 768px) {
@@ -558,6 +579,7 @@
       <div class="hero-actions">
         <button class="btn btn-primary" onclick="switchSection('booking')"><i class="fas fa-calendar-check"></i> احجز موعدك الآن</button>
         <a class="btn btn-ghost" href="Lab.html"><i class="fas fa-flask-vial"></i> أسعار التحاليل</a>
+        <button class="btn btn-ghost install-hero-btn" id="installHeroBtn" onclick="openInstallModal()" hidden><i class="fas fa-mobile-screen-button"></i> ثبّت التطبيق على هاتفك</button>
       </div>
     </div>
   </div>
@@ -747,21 +769,13 @@
       <a href="tel:01040538124"><i class="fas fa-phone"></i> 01040538124</a>
       <a href="https://wa.me/201040538124" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> واتس آب</a>
       <a href="Lab.html"><i class="fas fa-flask-vial"></i> المعمل</a>
-      <a href="https://www.facebook.com/ElKhalilCenter/" target="_blank" rel="noopener"><i class="fab fa-facebook"></i> فيسبوك</a>
-      <a href="https://chat.whatsapp.com/FOKvuN6DFypAETci9YkJMZ" target="_blank" rel="noopener"><i class="fas fa-users"></i> جروب الواتس آب</a>
     </div>
     <p>&copy; 2024 مركز الخليل الطبي — جميع الحقوق محفوظة</p>
-    <a class="footer-address" href="https://maps.google.com/?q=مركز+الخليل+الطبي+البراجيل" target="_blank" rel="noopener"><i class="fas fa-location-dot"></i> العنوان: امتداد شارع أحمد عرابي — أمام البنك الأهلي — البراجيل <i class="fas fa-diamond-turn-right"></i></a>
   </footer>
 
   <!-- FLOATING BUTTONS -->
   <a class="whatsapp-fab" href="https://wa.me/201040538124" target="_blank" rel="noopener" title="تواصل عبر واتس آب"><i class="fab fa-whatsapp"></i></a>
-  <a class="group-fab" href="https://chat.whatsapp.com/FOKvuN6DFypAETci9YkJMZ" target="_blank" rel="noopener" title="جروب الواتس آب"><i class="fas fa-users"></i></a>
-  <a class="location-fab" href="https://maps.google.com/?q=مركز+الخليل+الطبي+البراجيل" target="_blank" rel="noopener" title="موقعنا على الخريطة"><i class="fas fa-location-dot"></i></a>
-  <a class="facebook-fab" href="https://www.facebook.com/ElKhalilCenter/" target="_blank" rel="noopener" title="صفحتنا على فيسبوك"><i class="fab fa-facebook-f"></i></a>
-
-  <!-- SHARE FAB -->
-  <button class="share-fab" onclick="shareSite()" title="شارك الموقع"><i class="fas fa-share-nodes"></i></button>
+  <button class="install-fab" id="installFab" onclick="openInstallModal()" title="ثبّت التطبيق على هاتفك"><i class="fas fa-mobile-screen-button"></i></button>
 
   <!-- CHATBOT -->
   <button id="chatbot-toggle" title="المساعد الذكي"><i class="fas fa-comment-dots"></i></button>
@@ -773,24 +787,29 @@
     <div id="chatbot-messages" class="chatbot-messages">
       <div class="chatbot-message bot-message"><p>مرحباً! 👋 أنا مساعد مركز الخليل الطبي. اسألني عن التخصصات، المواعيد، الأسعار أو أي شيء يهمك.</p></div>
     </div>
-    <div class="chatbot-suggestions">
-      <button class="suggestion-btn" onclick="sendMessage('ساعات العمل')">ساعات العمل</button>
-      <button class="suggestion-btn" onclick="sendMessage('أريد حجز موعد')">حجز موعد</button>
-      <button class="suggestion-btn" onclick="sendMessage('التخصصات المتوفرة')">التخصصات</button>
-      <button class="suggestion-btn" onclick="sendMessage('معلومات التواصل')">التواصل</button>
-      <button class="suggestion-btn" onclick="sendMessage('المخ والأعصاب')">🧠 أعصاب</button>
-      <button class="suggestion-btn" onclick="sendMessage('الجلدية')">🩹 جلدية</button>
-      <button class="suggestion-btn" onclick="sendMessage('الأنف والأذن')">👂 أنف وأذن</button>
-      <button class="suggestion-btn" onclick="sendMessage('الأسنان')">🦷 أسنان</button>
-      <button class="suggestion-btn" onclick="sendMessage('النساء')">👩‍⚕️ نساء</button>
-      <button class="suggestion-btn" onclick="sendMessage('الأطفال')">👶 أطفال</button>
-      <button class="suggestion-btn" onclick="sendMessage('العظام')">🦴 عظام</button>
-      <button class="suggestion-btn" onclick="sendMessage('الباطنة')">🏥 باطنة</button>
-      <button class="suggestion-btn" onclick="sendMessage('التغذية')">🥗 تغذية</button>
-    </div>
+
     <div class="chatbot-input-area">
       <input type="text" id="chatbot-input" class="chatbot-input" placeholder="اكتب رسالتك...">
       <button id="chatbot-send" class="chatbot-send"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <!-- INSTALL MODAL -->
+  <div class="install-modal" id="installModal" dir="rtl">
+    <div class="install-modal-box">
+      <button class="install-modal-close" onclick="closeInstallModal()" aria-label="إغلاق">&times;</button>
+      <div class="install-modal-icon"><i class="fas fa-mobile-screen-button"></i></div>
+      <h3>ثبّت التطبيق على هاتفك</h3>
+      <p>عيش تجربة تطبيق حقيقي على هاتفك الأندرويد — أيقونة على الشاشة الرئيسية وتشغيل مباشر بدون متصفح، مع بعض الخصائص التي تعمل بدون إنترنت.</p>
+      <div class="install-steps" id="installSteps">
+        <h4><i class="fab fa-android"></i> طريقة التثبيت على أندرويد</h4>
+        <ol>
+          <li>اضغط على زر <b>«تثبيت التطبيق»</b> بالأسفل.</li>
+          <li>في حالة ظهور رسالة تأكيد اضغط <b>Install / تثبيت</b>.</li>
+          <li>لو لم تظهر الرسالة: اضغط على قائمة المتصفح <b>⋮</b> ثم اختر <b>«تثبيت التطبيق»</b> أو <b>«Add to Home screen»</b>.</li>
+        </ol>
+      </div>
+      <button class="install-modal-btn" id="installModalBtn" onclick="startInstall()"><i class="fas fa-download"></i> تثبيت التطبيق</button>
     </div>
   </div>
 
@@ -799,6 +818,7 @@
     const doctorsData = {
       neurology: [{ name: 'د/ مصطفى أبو الليل', specialty: 'استشاري جراحة المخ والأعصاب (الحجز مسبقاً)', schedule: ['الثلاثاء', 'الساعة 7 مساءً'] }],
       ent: [{ name: 'د/ محمد محمود', specialty: 'أخصائي الأنف والأذن والحنجرة', schedule: ['الاثنين', '6 مساءً'] }],
+      dermatology: [{ name: 'د/ أحمد حمدي', specialty: 'أخصائي الجلدية والتناسلية والأمراض الجلدية المناعية', schedule: ['الأربعاء', '7 مساءً'] }],
       child: [{ name: 'د/ مصطفى إبراهيم', specialty: 'أخصائي الأطفال وحديثي الولادة', schedule: ['الأحد، الثلاثاء', 'طوال اليوم'] }],
       teeth: [
         { name: 'د/ عبدالرحمن يوسف', specialty: 'أخصائي الوجه والفكيين', schedule: ['السبت، الأربعاء، الجمعة', 'الساعة 7 مساءً'] },
@@ -1097,37 +1117,139 @@
       setTimeout(() => addMessage(getChatbotResponse(message), false), 350);
     }
 
-    function sendMessage(message) {
-      addMessage(message, true);
-      setTimeout(() => addMessage(getChatbotResponse(message), false), 350);
-    }
-
     document.getElementById('chatbot-send').addEventListener('click', sendChatMessage);
     chatbotInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendChatMessage(); });
-
-    /* ===== SHARE ===== */
-    function shareSite() {
-      const data = {
-        title: 'مركز الخليل الطبي',
-        text: 'مركز الخليل الطبي - عيادات متخصصة ومعمل تحاليل وخدمة طوارئ 24 ساعة',
-        url: window.location.href
-      };
-      if (navigator.share) {
-        navigator.share(data).catch(() => {});
-      } else {
-        // fallback: نسخ الرابط وعرض تنبيه
-        navigator.clipboard.writeText(window.location.href).then(
-          () => alert('تم نسخ رابط الموقع ✅ يمكنك مشاركته مع أصدقائك'),
-          () => alert('رابط الموقع: ' + window.location.href)
-        );
-      }
-    }
 
     /* ===== URL HASH SUPPORT ===== */
     window.addEventListener('load', () => {
       const hash = window.location.hash.substring(1);
       if (hash && document.getElementById(hash)) switchSection(hash);
     });
+
+    /* ===== PWA INSTALL ===== */
+    let deferredPrompt = null;
+    const installFab = document.getElementById('installFab');
+    const installHeroBtn = document.getElementById('installHeroBtn');
+    const installModal = document.getElementById('installModal');
+    const installModalBtn = document.getElementById('installModalBtn');
+    const installSteps = document.getElementById('installSteps');
+
+    function isStandaloneMode() {
+      return window.matchMedia('(display-mode: standalone)').matches ||
+             window.matchMedia('(display-mode: minimal-ui)').matches ||
+             window.navigator.standalone === true;
+    }
+
+    function isIOS() {
+      return /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+    }
+
+    function isAndroid() {
+      return /android/i.test(navigator.userAgent);
+    }
+
+    // إظهار/إخفاء عناصر التثبيت حسب حالة التثبيت
+    function updateInstallUI() {
+      if (isStandaloneMode()) {
+        // التطبيق مثبت بالفعل — نخفي الأزرار
+        installFab.hidden = true;
+        installHeroBtn.hidden = true;
+        return;
+      }
+      // زر عائم دائماً متاح + زر في الهيرو
+      installFab.hidden = false;
+      installHeroBtn.hidden = false;
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      updateInstallUI();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      updateInstallUI();
+      closeInstallModal();
+      if (typeof showToast === 'function') showToast('تم تثبيت التطبيق بنجاح ✅');
+    });
+
+    window.matchMedia('(display-mode: standalone)').addEventListener('change', updateInstallUI);
+
+    function openInstallModal() {
+      if (isStandaloneMode()) {
+        if (typeof showToast === 'function') showToast('التطبيق مثبت بالفعل على جهازك 😊');
+        return;
+      }
+      installModal.classList.add('active');
+    }
+
+    function closeInstallModal() {
+      installModal.classList.remove('active');
+    }
+
+    installModal.addEventListener('click', (e) => {
+      if (e.target === installModal) closeInstallModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeInstallModal();
+    });
+
+    async function startInstall() {
+      if (deferredPrompt) {
+        // متصفح يدعم نافذة التثبيت الأصلية (كروم / إيدج على أندرويد)
+        deferredPrompt.prompt();
+        try {
+          const choice = await deferredPrompt.userChoice;
+          if (choice && choice.outcome === 'accepted') {
+            if (typeof showToast === 'function') showToast('تم التثبيت بنجاح ✅');
+          }
+        } catch (err) { /* تجاهل */ }
+        deferredPrompt = null;
+        closeInstallModal();
+        return;
+      }
+      // لا يوجد prompt أصلي — نعرض الإرشادات المناسبة للجهاز
+      if (isIOS()) {
+        installSteps.innerHTML = `
+          <h4><i class="fab fa-apple"></i> طريقة التثبيت على الآيفون</h4>
+          <ol>
+            <li>اضغط على زر <b>المشاركة</b> أسفل المتصفح <b>(Share)</b>.</li>
+            <li>من القائمة اختر <b>«إضافة إلى الشاشة الرئيسية»</b> (Add to Home Screen).</li>
+            <li>اضغط <b>«إضافة»</b> بالأعلى — وستجد أيقونة التطبيق على شاشتك.</li>
+          </ol>`;
+        if (typeof showToast === 'function') showToast('اتبع الخطوات داخل النافذة لتثبيت التطبيق');
+      } else if (isAndroid()) {
+        if (typeof showToast === 'function') showToast('اضغط على زر القائمة ⋮ ثم اختر «تثبيت التطبيق»');
+      } else {
+        if (typeof showToast === 'function') showToast('ثبّت التطبيق من قائمة المتصفح (Install App)');
+      }
+    }
+
+    updateInstallUI();
+
+    /* ===== TOAST ===== */
+    function showToast(message) {
+      let toast = document.getElementById('appToast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'appToast';
+        toast.dir = 'rtl';
+        toast.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0d5c8c;color:#fff;padding:12px 22px;border-radius:50px;font-family:Cairo,sans-serif;font-size:0.92rem;font-weight:600;z-index:3000;box-shadow:0 10px 26px rgba(0,0,0,0.25);opacity:0;transition:opacity 0.25s;pointer-events:none;max-width:90vw;text-align:center';
+        document.body.appendChild(toast);
+      }
+      toast.textContent = message;
+      toast.style.opacity = '1';
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => { toast.style.opacity = '0'; }, 2600);
+    }
+
+    /* ===== SERVICE WORKER ===== */
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
